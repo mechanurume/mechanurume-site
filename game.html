@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>つらら避け｜滅茶ぬるめ</title>
+  <link rel="icon" href="images/favicon.png">
+  <script>try{if(sessionStorage.getItem('dark'))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <div class="page-head"><h1>ゲーム</h1></div>
+  <main>
+    <section>
+      <h2>作品一覧</h2>
+      <p class="lead-note">画像を押すと、ゲームが遊べるページに飛びます。</p>
+      <ul class="game-list">
+
+        <!-- ▼ 新作を足すときは、この<li>ひとかたまりをコピーして、下に貼って書き換える -->
+        <li>
+          <a class="game-card" href="https://mechanurume.github.io/tsurara-game1/" target="_blank" rel="noopener">
+            <img src="images/game-tsurara.png" alt="つらら避けのタイトル画面">
+            <div class="game-body">
+              <h3>つらら避け</h3>
+              <p>落ちてくるつららをひたすらよけて、何秒生き残れるか挑戦するミニゲーム。</p>
+              <p class="rule">ルール：画面をなぞって左右に動く（キーボードは ← →）。つららに当たったら終わり。</p>
+              <span class="play">あそぶ →</span>
+            </div>
+          </a>
+        </li>
+        <!-- ▲ ここまで -->
+
+        <li class="game-next"><p>次の作品は制作中です。<br>できたらここに増えていきます。</p></li>
+      </ul>
+      <p class="more"><a class="btn btn-sub" href="https://x.com/mecha_nurume" target="_blank" rel="noopener">新作の告知はXで</a></p>
+    </section>
+  </main>
+  <footer><p>© 滅茶ぬるめ</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="滅茶ぬるめの拠点サイト。ゲーム実況、note、ゲーム開発など、マイペースに活動中。">
+  <link rel="icon" href="images/favicon.png">
+  <script>try{if(sessionStorage.getItem('dark'))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <!-- OGP：公開後のURLに書き換えてください -->
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="ゲーム実況、note、ゲーム開発など、マイペースに活動中。">
+  <meta property="og:image" content="https://ユーザー名.github.io/images/ogp.png">
+  <meta property="og:url" content="https://ユーザー名.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1 id="title">滅茶ぬるめ</h1>
+      <p class="sub-catch">テンションおかしい 滑舌悪い人</p>
+      <ul class="chips">
+        <li>初配信 2026.11.21</li>
+        <li>登録者12/02時点で６人</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-main" href="https://youtube.com/@mecha_nurume" target="_blank" rel="noopener">ユーチューブを開く</a>
+        <a class="btn btn-sub" href="https://x.com/mecha_nurume" target="_blank" rel="noopener">x(旧Twitter)を開く</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="portrait"><img src="images/character.png" alt="滅茶ぬるめのキャラクター"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="reveal" id="news">
+      <h2>更新情報</h2>
+      <ul class="news-list">
+        <li><time datetime="2026-11-03">2026.11.03</time><span>short動画初投稿</span></li>
+        <li><time datetime="2026-12-08">2026.11.08</time><span>note投稿</span></li>
+        <li><time datetime="2026-11-08">2026.11.08</time><span>ゲーム制作の投稿</span></li>
+        <li><time datetime="2026-11-15">2026.11.15</time><span>横動画初投稿</span></li>
+        <li><time datetime="2026-11-21">2026.11.21</time><span>初配信</span></li>
+        <li><time datetime="2026-12-02">2026.12.02</time><span>サイトをつくりはじめました。</span></li>
+      </ul>
+    </section>
+
+    <section class="reveal" id="about">
+      <h2>僕について</h2>
+      <p>はじめまして、滅茶ぬるめです！ YouTubeでの配信、noteでの執筆、そしてゲーム開発など、「つくること・発信すること」を中心にマイペースに活動しています。</p>
+      <p>実は配信はまだ始めたばかりで、ようやく5本目を終えたばかりの駆け出しです！手探りな部分も多いですが、試行錯誤しながら楽しく続けています。このサイトでは、これまでの活動まとめや制作物、日々のちょっとしたことなどを発信していく予定です。成長していく過程も一緒に楽しんでいただけたら嬉しいです。</p>
+    </section>
+
+    <section class="reveal" id="todo">
+      <h2>やりたいこと</h2>
+      <ul class="todo-list">
+        <li><span class="item">動画制作・配信</span><span class="tag tag-now">活動中</span></li>
+        <li><span class="item">ゲーム制作</span><span class="tag tag-now">1作品公開</span></li>
+        <li><span class="item">note</span><span class="tag tag-prep">準備中</span></li>
+        <li><span class="item">BGM制作</span><span class="tag tag-soon">これから</span></li>
+        <li><span class="item">絵も描いてみたい!!(pixiv)</span><span class="tag tag-soon">これから</span></li>
+        <li><span class="item">BOOTH販売・お仕事</span><span class="tag tag-soon">これから</span></li>
+        <li><span class="item">チャットボット作り</span><span class="tag tag-soon">構想中</span></li>
+      </ul>
+    </section>
+
+    <section class="works reveal" id="youtube">
+      <h2>YouTube</h2>
+      <p>不定期のライブ配信を中心に活動しています。動画投稿を続けながら、いずれは「定期的なライブ配信」を行うことが目標です。滑舌悪いから良くなりたい(._.)</p>
+      <p>現在はApex Legendsを中心に、今後はホラーゲームなどにも挑戦していく予定です。まずはショート動画を投稿しています。</p>
+      <!-- data-video-id に動画のIDを入れると、ここに動画が表示されます -->
+      <div class="video" id="video" data-video-id="anzs_PbEMLE"></div>
+      <a class="btn btn-main" href="https://youtube.com/@mecha_nurume" target="_blank" rel="noopener">ユーチューブを開く</a>
+    </section>
+
+    <section class="works reveal" id="game">
+      <h2>ゲーム</h2>
+      <div class="coming"><p>作品の紹介ページを準備中です。もう少しだけお待ちください。</p></div>
+      <a class="btn btn-sub" href="game.html">ゲームのページへ</a>
+    </section>
+
+    <section class="works reveal" id="note">
+      <h2>note</h2>
+      <p>文章まともに書いたこと無いので、文が変かもしれないです。頑張って書きます。</p>
+      <a class="btn btn-sub" href="https://note.com/mechanurume" target="_blank" rel="noopener">noteを開く</a>
+    </section>
+
+    <section class="follow reveal" id="follow">
+      <h2>気に入ったら、ぜひフォローしてください</h2>
+      <ul class="links">
+        <li><a class="btn btn-main" href="https://youtube.com/@mecha_nurume" target="_blank" rel="noopener">ユーチューブを開く</a></li>
+        <li><a class="btn btn-sub" href="https://x.com/mecha_nurume" target="_blank" rel="noopener">x(旧Twitter)を開く（お知らせ）</a></li>
+        <li><a class="btn btn-sub" href="https://x.com/mechanurume" target="_blank" rel="noopener">x(旧Twitter)を開く（つぶやき）</a></li>
+        <li><a class="btn btn-sub" href="https://note.com/mechanurume" target="_blank" rel="noopener">noteを開く</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><p>© 滅茶ぬるめ</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
