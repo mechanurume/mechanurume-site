@@ -11,6 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="motion.css">
+  <script>try{(function(h,s){var r=(performance.getEntriesByType('navigation')[0]||{}).type,w=s.getItem('warp');s.removeItem('warp');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&r!=='back_forward'){if(w&&r!=='reload'){h.classList.add('warp-in');if(w==='dive')h.classList.add('dive')}else if(!s.getItem('booted')||r==='reload')h.classList.add('boot')}
+  s.setItem('booted','1');setTimeout(function(){h.classList.remove('boot','warp-in')},4000)})(document.documentElement,sessionStorage)}catch(e){}</script>
+  <link rel="stylesheet" href="fx.css">
   <meta name="description" content="滅茶ぬるめの拠点サイト。ゲーム実況、note、ゲーム開発など、マイペースに活動中。">
   <!-- OGP：公開後のURLに書き換えてください -->
   <meta property="og:type" content="website">
@@ -71,15 +75,20 @@
 
   <section id="todo">
     <h2>やりたいこと</h2>
-    <ul class="todo-list">
-      <li><span class="item">動画制作・配信</span><span class="tag tag-now">活動中</span></li>
-      <li><span class="item">ゲーム制作</span><span class="tag tag-now">1作品公開</span></li>
-      <li><span class="item">note</span><span class="tag tag-now">活動中</span></li>
-      <li><span class="item">BGM制作</span><span class="tag tag-soon">これから</span></li>
-      <li><span class="item">絵も描いてみたい!!(pixiv)</span><span class="tag tag-soon">これから</span></li>
-      <li><span class="item">BOOTH販売・お仕事</span><span class="tag tag-soon">これから</span></li>
-      <li><span class="item">チャットボット作り</span><span class="tag tag-soon">構想中</span></li>
-    </ul>
+    <div class="tabs" role="group" aria-label="絞り込み">
+      <button type="button" data-f="all" aria-pressed="true">すべて</button>
+      <button type="button" data-f="now" aria-pressed="false">活動中</button>
+      <button type="button" data-f="soon" aria-pressed="false">これから</button>
+    </div>
+    <div class="todo-grid">
+      <details data-s="now"><summary><span class="item">動画制作・配信</span><span class="tag tag-now">活動中</span></summary><p>不定期のライブ配信が中心です。目標は定期的なライブ配信。</p></details>
+      <details data-s="now"><summary><span class="item">ゲーム制作</span><span class="tag tag-now">1作品公開</span></summary><p>ミニゲーム「つらら避け」を公開中です。<a href="game.html">ゲームのページへ</a></p></details>
+      <details data-s="now"><summary><span class="item">note</span><span class="tag tag-now">活動中</span></summary><p>文章は不慣れですが、頑張って書きます。<a href="https://note.com/mechanurume" target="_blank" rel="noopener">noteを開く</a></p></details>
+      <details data-s="soon"><summary><span class="item">BGM制作</span><span class="tag tag-soon">これから</span></summary><p>これから挑戦したいことです。</p></details>
+      <details data-s="soon"><summary><span class="item">絵も描いてみたい!!(pixiv)</span><span class="tag tag-soon">これから</span></summary><p>描けるようになったらpixivに載せたいです。</p></details>
+      <details data-s="soon"><summary><span class="item">BOOTH販売・お仕事</span><span class="tag tag-soon">これから</span></summary><p>内容が決まったらお知らせします。<a href="work.html">お仕事・販売へ</a></p></details>
+      <details data-s="soon"><summary><span class="item">チャットボット作り</span><span class="tag tag-soon">構想中</span></summary><p>いまは構想中です。</p></details>
+    </div>
   </section>
 
   <main>
@@ -120,5 +129,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="script.js"></script>
   <script src="motion.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>
