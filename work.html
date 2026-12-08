@@ -11,6 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="motion.css">
+  <script>try{(function(h,s){var r=(performance.getEntriesByType('navigation')[0]||{}).type,w=s.getItem('warp');s.removeItem('warp');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&r!=='back_forward'){if(w&&r!=='reload'){h.classList.add('warp-in');if(w==='dive')h.classList.add('dive')}else if(!s.getItem('booted')||r==='reload')h.classList.add('boot')}
+  s.setItem('booted','1');setTimeout(function(){h.classList.remove('boot','warp-in')},4000)})(document.documentElement,sessionStorage)}catch(e){}</script>
+  <link rel="stylesheet" href="fx.css">
 </head>
 <body>
   <div id="site-header"></div>
@@ -31,5 +35,6 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="script.js"></script>
   <script src="motion.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>
