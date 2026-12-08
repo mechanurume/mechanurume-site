@@ -25,7 +25,7 @@
     // 慣性スクロール
     let lenis, tick;
     if (window.Lenis) {
-      lenis = new Lenis({ lerp: .09 });
+      window.lenis = lenis = new Lenis({ lerp: .09 });
       lenis.on('scroll', ScrollTrigger.update);
       tick = t => lenis.raf(t * 1000);
       gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
@@ -48,19 +48,9 @@
     gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
     gsap.to('.orb', { y: i => i ? -280 : 320, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1 } });
 
-    // 横スクロール（固定）
-    const todo = document.getElementById('todo');
-    if (todo) {
-      todo.classList.add('h-on');
-      const track = todo.querySelector('.todo-list');
-      const dist = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
-      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: {
-        trigger: todo, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true, refreshPriority: 1 } });
-    }
-
     // オープニング
     const title = document.getElementById('title') || document.querySelector('.page-head h1');
-    const intro = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.2 } });
+    const intro = gsap.timeline({ paused: document.documentElement.classList.contains('boot'), defaults: { ease: 'expo.out', duration: 1.2 } });
     if (title) intro.from(split(title), { yPercent: 110, stagger: .07 });
     if (document.querySelector('.hero')) {
       intro.from('.hero-lines *', { strokeDashoffset: 1, duration: 2, stagger: .15, ease: 'power4.inOut' }, 0)
@@ -70,6 +60,9 @@
       document.getElementById('title').addEventListener('click', () =>
         gsap.from(split(title), { yPercent: 110, stagger: .05, duration: .9, ease: 'expo.out' }));
     }
+
+    addEventListener('booted', () => intro.play(), { once: true });
+    setTimeout(() => intro.play(), 3500);
 
     // 見出しとカード
     $$('h2').forEach(h => gsap.from(split(h), { yPercent: 110, duration: 1, stagger: .035, ease: 'power4.out',
