@@ -27,16 +27,6 @@ section { margin-bottom: 6rem; }
 .stats b { display: block; font-size: clamp(2.8rem, 12vw, 5rem); font-weight: 900; line-height: 1.2; color: var(--purple-deep); font-variant-numeric: tabular-nums; }
 .stats span { font-size: .85rem; }
 
-/* やりたいこと：横に流れるカード */
-#todo { max-width: 46rem; margin: 0 auto 4rem; padding: 0 1.5rem; }
-#todo.h-on { max-width: none; margin: 0; padding: 5rem 0 2rem; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-.h-on h2 { margin: 0 max(1.5rem, calc(50vw - 21.5rem)) 2rem; }
-.h-on .todo-list { display: flex; gap: 1.2rem; width: max-content; padding: 0 max(1.5rem, calc(50vw - 21.5rem)); }
-.h-on .todo-list li { width: min(72vw, 21rem); height: min(46svh, 19rem); flex-direction: column; align-items: flex-start; padding: 1.6rem;
-  border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--card) 80%, transparent); transition: border-color .5s, background .5s; }
-.h-on .item { font-size: 1.5rem; line-height: 1.5; }
-.h-on .todo-list li:hover { border-color: var(--purple); background: var(--tint); }
-
 /* ホバー */
 .btn { transition: background .4s, color .4s; }
 .btn:hover { transform: none; }
