@@ -1,0 +1,45 @@
+/* ===== 追加デザインと演出（style.css のあとに読み込む） ===== */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { font-size: 1.02rem; overflow-x: clip; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.orb { position: fixed; z-index: -1; width: 55vmax; aspect-ratio: 1; border-radius: 50%; pointer-events: none; opacity: .28;
+  background: radial-gradient(circle, var(--purple), transparent 68%); top: -20vmax; right: -20vmax; }
+.orb.b { background: radial-gradient(circle, var(--blue), transparent 68%); top: 55vh; right: auto; left: -28vmax; }
+.site-header { background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 55; background: var(--red); transform-origin: left; transform: scaleX(0); }
+
+/* 見出し：1文字ずつのマスク */
+.m { display: inline-block; overflow: hidden; vertical-align: bottom; line-height: 1.3; }
+.c { display: inline-block; white-space: pre; }
+.hero { position: relative; min-height: 78svh; }
+.hero h1 { font-size: clamp(2.8rem, 11vw, 5.5rem); letter-spacing: -.01em; }
+.hero-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; fill: none; stroke: var(--purple); stroke-width: 1; opacity: .45; }
+.hero-lines * { stroke-dasharray: 1; }
+h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.4; }
+section { margin-bottom: 6rem; }
+
+/* 数字 */
+.stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 46rem; margin: 0 auto 3rem; padding: 0 1.5rem; text-align: center; }
+.stats li + li { border-left: 1px solid var(--line); }
+.stats b { display: block; font-size: clamp(2.8rem, 12vw, 5rem); font-weight: 900; line-height: 1.2; color: var(--purple-deep); font-variant-numeric: tabular-nums; }
+.stats span { font-size: .85rem; }
+
+/* やりたいこと：横に流れるカード */
+#todo { max-width: 46rem; margin: 0 auto 4rem; padding: 0 1.5rem; }
+#todo.h-on { max-width: none; margin: 0; padding: 5rem 0 2rem; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.h-on h2 { margin: 0 max(1.5rem, calc(50vw - 21.5rem)) 2rem; }
+.h-on .todo-list { display: flex; gap: 1.2rem; width: max-content; padding: 0 max(1.5rem, calc(50vw - 21.5rem)); }
+.h-on .todo-list li { width: min(72vw, 21rem); height: min(46svh, 19rem); flex-direction: column; align-items: flex-start; padding: 1.6rem;
+  border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--card) 80%, transparent); transition: border-color .5s, background .5s; }
+.h-on .item { font-size: 1.5rem; line-height: 1.5; }
+.h-on .todo-list li:hover { border-color: var(--purple); background: var(--tint); }
+
+/* ホバー */
+.btn { transition: background .4s, color .4s; }
+.btn:hover { transform: none; }
+.drawer a { transition: padding .5s cubic-bezier(.16,1,.3,1), color .3s; }
+.drawer a:hover, .drawer a:focus-visible { padding-left: 1rem; }
+.cursor { position: fixed; top: 0; left: 0; width: 34px; height: 34px; margin: -17px; border: 1.5px solid var(--purple); border-radius: 50%; z-index: 100; pointer-events: none; opacity: 0; }
