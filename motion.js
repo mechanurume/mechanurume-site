@@ -18,6 +18,17 @@
     });
   };
 
+  // ボタンとメニューの文字：ホバーで下から入れ替わる（2枚重ね）
+  $$('.btn, .drawer a').forEach(el => {
+    if (el.children.length || !el.textContent.trim()) return;
+    const t = el.textContent;
+    el.innerHTML = '';
+    const roll = document.createElement('span'); roll.className = 'roll';
+    const a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = b.textContent = t; b.setAttribute('aria-hidden', 'true');
+    roll.append(a, b); el.append(roll);
+  });
+
   // 動きを減らす設定の人には演出を出さない
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     $$('.reveal').forEach(el => el.classList.remove('reveal'));
@@ -55,7 +66,18 @@
     if (document.querySelector('.hero')) {
       intro.from('.hero-lines *', { strokeDashoffset: 1, duration: 2, stagger: .15, ease: 'power4.inOut' }, 0)
         .from('.sub-catch, .chips, .actions', { y: 30, autoAlpha: 0, stagger: .12 }, .35)
-        .from('.portrait', { scale: .85, autoAlpha: 0 }, .3);
+        .from('.portrait', { scale: .85, autoAlpha: 0 }, .3)
+        .from('.eyebrow span', { yPercent: 120, autoAlpha: 0, stagger: .08, duration: 1 }, .1)
+        .from('.hero-grid', { autoAlpha: 0, scale: 1.08, duration: 2.4, ease: 'power3.out' }, 0)
+        .from('.hero-bg-word', { xPercent: -12, autoAlpha: 0, duration: 2.2 }, .2)
+        .from('.hero-ring', { rotate: -120, scale: .6, autoAlpha: 0, duration: 2 }, .4)
+        .from('.float-tag', { y: 24, autoAlpha: 0, stagger: .12, duration: 1 }, .7)
+        .from('.scroll-cue', { autoAlpha: 0, y: -16, duration: 1 }, 1);
+      // 背景の文字と円は、スクロールでゆっくり動く
+      gsap.to('.hero-bg-word', { xPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+      gsap.to('.hero-ring', { rotate: '+=360', duration: 40, ease: 'none', repeat: -1 });
+      gsap.to('.hero-ring', { y: -140, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+      gsap.to('.hero-grid', { yPercent: 20, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero-visual', { y: 90, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       document.getElementById('title').addEventListener('click', () =>
         gsap.from(split(title), { yPercent: 110, stagger: .05, duration: .9, ease: 'expo.out' }));
@@ -65,8 +87,41 @@
     setTimeout(() => intro.play(), 3500);
 
     // 見出しとカード
-    $$('h2').forEach(h => gsap.from(split(h), { yPercent: 110, duration: 1, stagger: .035, ease: 'power4.out',
-      scrollTrigger: { trigger: h, start: 'top 90%', once: true } }));
+    $$('h2').forEach(h => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+      if (h.dataset.en) tl.fromTo(h, { '--line': 0 }, { '--line': 1, duration: 1.2, ease: 'expo.out' }, 0);
+      tl.from(split(h), { yPercent: 110, duration: 1, stagger: .035, ease: 'power4.out' }, 0);
+    });
+    const stagger = (sel, wrap) => $$(wrap).forEach(w => {
+      const els = w.querySelectorAll(sel);
+      if (els.length) gsap.from(els, { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: 'expo.out',
+        scrollTrigger: { trigger: w, start: 'top 85%', once: true } });
+    });
+    stagger('li', '.news-list');
+    stagger('details', '.todo-grid');
+    stagger('li', '.links');
+    gsap.from('.stats', { y: 60, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.stats', start: 'top 92%', once: true } });
+
+    // 流れる帯：ずっと流れつつ、スクロールの速さで加速・逆走する
+    const track = document.querySelector('.marquee-track');
+    if (track) {
+      const loop = gsap.to(track, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+      let dir = 1;
+      ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => {
+        const v = self.getVelocity();
+        if (Math.abs(v) > 30) dir = v > 0 ? 1 : -1;
+        gsap.to(loop, { timeScale: dir * Math.min(1 + Math.abs(v) / 400, 6), duration: .3, ease: 'power3.out', overwrite: true });
+        gsap.to(loop, { timeScale: dir, duration: 1.2, delay: .3, ease: 'power3.out' });
+      } });
+    }
+
+    // 背景の図形：data-speed の分だけずれて動く（パララックス）
+    $$('.deco').forEach(d => gsap.fromTo(d, { y: 0, rotate: 0 }, { y: +d.dataset.speed, rotate: +d.dataset.speed / 3, ease: 'none',
+      scrollTrigger: { trigger: d.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
+
+    // 活動カード：アイコンの線を描く
+    if (document.querySelector('.act-icon')) gsap.from('.act-icon *', { strokeDashoffset: 1, duration: 1.8, stagger: .12, ease: 'power3.inOut',
+      scrollTrigger: { trigger: '.acts', start: 'top 70%', once: true } });
     $$('.game-list li').forEach((li, i) => gsap.from(li, { y: 60, autoAlpha: 0, duration: 1.1, delay: i * .12, ease: 'expo.out',
       scrollTrigger: { trigger: li, start: 'top 92%', once: true } }));
 
@@ -85,17 +140,39 @@
     };
     addEventListener('load', settle, { once: true });
 
-    return () => { if (lenis) { lenis.destroy(); gsap.ticker.remove(tick); } if (todo) todo.classList.remove('h-on'); };
+    return () => { if (lenis) { lenis.destroy(); gsap.ticker.remove(tick); } };
   });
+
+  // 活動カード：PCは縦スクロールに合わせて横へ流す。スマホは指で横スワイプ＋時間差で出す
+  const acts = document.querySelector('.acts');
+  if (acts) {
+    const track = acts.querySelector('.acts-track'), cards = acts.querySelectorAll('.act-card');
+    mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
+      acts.classList.add('is-pinned');
+      const dist = () => Math.max(0, track.scrollWidth - innerWidth + 48);
+      gsap.to(track, { x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: acts, start: 'top top+=60', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+      gsap.from(cards, { y: 80, autoAlpha: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: acts, start: 'top 75%', once: true } });
+      return () => acts.classList.remove('is-pinned');
+    });
+    mm.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.from(cards, { x: 60, autoAlpha: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: acts, start: 'top 80%', once: true } });
+    });
+  }
 
   // カーソルとマグネット（マウスがある端末だけ）
   mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
     const cur = document.createElement('div'); cur.className = 'cursor'; document.body.append(cur);
+    const dot = document.createElement('div'); dot.className = 'cursor-dot'; document.body.append(dot);
+    const dx = gsap.quickTo(dot, 'x', { duration: .12, ease: 'power3.out' });
+    const dy = gsap.quickTo(dot, 'y', { duration: .12, ease: 'power3.out' });
+    addEventListener('pointermove', e => { dx(e.clientX); dy(e.clientY); gsap.to(dot, { opacity: 1, duration: .3 }); });
     const x = gsap.quickTo(cur, 'x', { duration: .5, ease: 'power3.out' });
     const y = gsap.quickTo(cur, 'y', { duration: .5, ease: 'power3.out' });
     addEventListener('pointermove', e => { x(e.clientX); y(e.clientY); gsap.to(cur, { opacity: 1, duration: .3 }); });
     document.addEventListener('pointerover', e => {
-      gsap.to(cur, { scale: e.target.closest('a, button, h1#title') ? 1.8 : 1, duration: .4, ease: 'expo.out' });
+      const card = e.target.closest('.act-card');
+      gsap.to(cur, { scale: card ? 2.6 : e.target.closest('a, button, h1#title, summary') ? 1.8 : 1, duration: .4, ease: 'expo.out' });
     });
     $$('.btn, .menu-btn').forEach(b => {
       b.addEventListener('pointermove', e => {
@@ -104,6 +181,15 @@
       });
       b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .8, ease: 'expo.out' }));
     });
-    return () => cur.remove();
+    // 活動カード：光がカーソルを追い、少しだけ傾く
+    $$('.act-card').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--mx', px * 100 + '%'); c.style.setProperty('--my', py * 100 + '%');
+        gsap.to(c, { rotateY: (px - .5) * 10, rotateX: (.5 - py) * 10, transformPerspective: 900, duration: .6, ease: 'power3.out' });
+      });
+      c.addEventListener('pointerleave', () => gsap.to(c, { rotateX: 0, rotateY: 0, duration: 1, ease: 'expo.out' }));
+    });
+    return () => { cur.remove(); dot.remove(); };
   });
 })();
