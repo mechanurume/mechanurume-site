@@ -1,0 +1,16 @@
+# 公開（アップロード）しないファイル。書き方は .gitignore と同じ。
+# assets.directory が "./" のため、設定ファイルなどもここで除外する。
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+package.json
+package-lock.json
+node_modules
+.wrangler
+.dev.vars*
+.env*
+*.md
