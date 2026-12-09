@@ -150,3 +150,15 @@ html.dark .cursor { mix-blend-mode: screen; }
   .scroll-cue i::after { animation: none; }
   .roll > span, .act-card, .act-card::before, .act-more i { transition: none; }
 }
+
+/* ---- 08〜12：これからのこと ---- */
+.plan-card { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.4rem; align-items: start; padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: border-color .6s var(--ease-out), translate .6s var(--ease-out); }
+.plan-card:hover { border-color: var(--purple); translate: 0 -4px; }
+.plan-icon { width: 100%; fill: none; stroke: var(--purple-deep); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.plan-icon * { stroke-dasharray: 1; }
+.plan-body .tag { display: inline-block; margin-bottom: .5rem; }
+.plan-body p + p { margin-top: .5rem; }
+@media (max-width: 640px) { .plan-card { grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .plan-card { transition: none; } .plan-card:hover { translate: none; } }
