@@ -2,7 +2,8 @@
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
-body { font-size: 1.02rem; overflow-x: clip; }
+html, body { overflow-x: clip; }
+body { font-size: 1.02rem; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .orb { position: fixed; z-index: -1; width: 55vmax; aspect-ratio: 1; border-radius: 50%; pointer-events: none; opacity: .28;
@@ -33,3 +34,119 @@ section { margin-bottom: 6rem; }
 .drawer a { transition: padding .5s cubic-bezier(.16,1,.3,1), color .3s; }
 .drawer a:hover, .drawer a:focus-visible { padding-left: 1rem; }
 .cursor { position: fixed; top: 0; left: 0; width: 34px; height: 34px; margin: -17px; border: 1.5px solid var(--purple); border-radius: 50%; z-index: 100; pointer-events: none; opacity: 0; }
+
+/* =====================================================================
+   リッチ化（GSAP演出用のレイアウトと質感）
+   外部画像は使わず、CSS・SVG・文字だけで組んでいます
+   ===================================================================== */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --glass: color-mix(in srgb, var(--card) 55%, transparent); }
+
+/* ---- 見出し：英字ラベル＋ライン ---- */
+h2 { border-left: 0; padding-left: 0; position: relative; }
+h2[data-en]::before { content: attr(data-en); display: flex; align-items: center; gap: .8em; margin-bottom: .3rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .28em; color: var(--red); line-height: 1.6; }
+h2[data-en]::after { content: ""; display: block; width: 3.2rem; height: 2px; margin-top: .5rem; background: var(--purple);
+  transform-origin: left; transform: scaleX(var(--line, 1)); }
+.follow h2[data-en]::before { justify-content: center; }
+.follow h2[data-en]::after { margin-inline: auto; transform-origin: center; }
+
+/* ---- ヒーロー ---- */
+.hero { isolation: isolate; }
+.hero-grid { position: absolute; inset: 0 -50vw; z-index: -2; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px; opacity: .55;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 60% 70% at 50% 45%, #000 20%, transparent 75%); }
+.hero-bg-word { position: absolute; left: -2vw; bottom: 4%; z-index: -1; margin: 0; pointer-events: none; user-select: none;
+  font-size: clamp(4rem, 15vw, 13rem); font-weight: 900; line-height: .85; letter-spacing: -.03em;
+  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--purple) 30%, transparent); white-space: nowrap; }
+.hero-ring { position: absolute; right: 2%; top: 6%; width: clamp(7rem, 14vw, 11rem); z-index: -1; fill: var(--purple-deep);
+  font-size: 12.5px; font-weight: 700; letter-spacing: .18em; opacity: .7; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: .6rem; font-size: .75rem; font-weight: 700; letter-spacing: .25em; color: var(--purple); }
+.eyebrow span { display: inline-flex; align-items: center; gap: .5rem; }
+.eyebrow span + span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+.hero-visual { position: relative; }
+.portrait { background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--purple-deep) 50%, transparent); }
+.float-tag { position: absolute; padding: .25em .9em; border-radius: 99px; font-size: .78rem; font-weight: 700; white-space: nowrap;
+  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.float-tag.t1 { top: -.9rem; left: -1.2rem; color: var(--red); }
+.float-tag.t2 { bottom: -.9rem; right: -1rem; color: var(--purple-deep); }
+.scroll-cue { position: absolute; left: 50%; bottom: .5rem; translate: -50% 0; display: grid; justify-items: center; gap: .4rem;
+  color: var(--purple-deep); text-decoration: none; font-size: .65rem; font-weight: 700; letter-spacing: .3em; }
+.scroll-cue i { position: relative; width: 1px; height: 3rem; background: var(--line); overflow: hidden; }
+.scroll-cue i::after { content: ""; position: absolute; inset: 0; background: var(--purple-deep); animation: cue 2s var(--ease-out) infinite; }
+@keyframes cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+
+/* ---- 流れる帯（横スクロールする文字） ---- */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); margin: 1rem 0 3.5rem; padding: 1rem 0;
+  background: var(--glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.marquee-track { display: flex; align-items: center; gap: 2rem; width: max-content; white-space: nowrap;
+  font-size: clamp(1.4rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: .02em; color: var(--purple-deep); }
+.marquee-track span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px var(--purple-deep); }
+.marquee-track b { color: var(--red); font-size: .6em; }
+
+/* ---- 数字：ガラスのパネル ---- */
+.stats { max-width: 52rem; padding: 1.6rem 1rem; border: 1px solid var(--line); border-radius: 20px;
+  background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); margin-inline: auto; width: calc(100% - 3rem); }
+
+/* ---- 活動：横スクロールカード ---- */
+.acts { margin: 0 0 6rem; overflow: hidden; }
+.acts-head { max-width: 46rem; margin: 0 auto 1.5rem; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.acts-note { font-size: .8rem; color: var(--purple); font-weight: 700; }
+.acts-track { display: flex; gap: 1.2rem; padding: 0 1.5rem 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-left: max(1.5rem, calc((100vw - 46rem) / 2 + 1.5rem)); }
+.acts-track::-webkit-scrollbar { display: none; }
+.act-card { --mx: 50%; --my: 50%; position: relative; flex: 0 0 min(78vw, 22rem); min-height: 24rem; scroll-snap-align: start;
+  display: flex; flex-direction: column; padding: 1.6rem; border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--text);
+  border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: border-color .6s var(--ease-out), box-shadow .6s var(--ease-out); }
+.act-card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .6s var(--ease-out);
+  background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--purple) 35%, transparent), transparent 55%); }
+.act-card:hover, .act-card:focus-visible { border-color: var(--purple); box-shadow: 0 30px 60px -35px color-mix(in srgb, var(--purple-deep) 70%, transparent); }
+.act-card:hover::before, .act-card:focus-visible::before { opacity: 1; }
+.act-no { font-size: clamp(3.5rem, 8vw, 5rem); font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--purple); }
+.act-icon { width: 5.5rem; margin: auto 0 1rem; fill: none; stroke: var(--purple-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.act-icon * { stroke-dasharray: 1; }
+.act-card h3 { font-size: 1.7rem; font-weight: 900; color: var(--purple-deep); line-height: 1.3; }
+.act-card p { margin-top: .3rem; font-size: .92rem; line-height: 1.7; }
+.act-more { margin-top: 1rem; display: inline-flex; gap: .5rem; font-weight: 700; color: var(--red); }
+.act-more i { font-style: normal; transition: transform .6s var(--ease-out); }
+.act-card:hover .act-more i { transform: translateX(.5rem); }
+/* PC：縦スクロールで横に流す（JSが .is-pinned を付けたとき） */
+.acts.is-pinned .acts-track { overflow: visible; scroll-snap-type: none; width: max-content; }
+.acts.is-pinned .act-card { flex-basis: 24rem; min-height: 28rem; }
+
+/* ---- ホバー：文字が下から入れ替わる ---- */
+.roll { display: inline-grid; overflow: hidden; vertical-align: top; }
+.roll > span { grid-area: 1 / 1; transition: transform .6s var(--ease-out); }
+.roll > span + span { transform: translateY(105%); }
+.btn:hover .roll > span:first-child, .drawer a:hover .roll > span:first-child { transform: translateY(-105%); }
+.btn:hover .roll > span + span, .drawer a:hover .roll > span + span { transform: none; }
+
+/* ---- 背景の幾何学（パララックス） ---- */
+.deco { position: absolute; z-index: -1; pointer-events: none; fill: none; stroke: var(--purple); stroke-width: 1.2; opacity: .5; }
+.deco.d1 { width: 7rem; right: 4%; top: 10%; }
+.deco.d2 { width: 5rem; left: 3%; top: 55%; stroke: var(--red); }
+.deco.d3 { width: 9rem; right: 6%; top: 70%; }
+#news, #about, #todo, #youtube, #game { position: relative; }
+
+/* ---- カーソル（中心の点） ---- */
+.cursor-dot { position: fixed; top: 0; left: 0; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--red); z-index: 101; pointer-events: none; opacity: 0; }
+.cursor { mix-blend-mode: multiply; }
+html.dark .cursor { mix-blend-mode: screen; }
+
+@media (max-width: 640px) {
+  .hero { min-height: auto; padding-bottom: 6rem; }
+  .eyebrow { justify-content: center; }
+  .hero-ring { top: 1%; right: -1rem; opacity: .45; }
+  .hero-bg-word { bottom: 10%; }
+  .float-tag.t1 { left: -1.6rem; } .float-tag.t2 { right: -1.8rem; }
+  .stats { width: calc(100% - 2rem); padding: 1rem .2rem; }
+  .stats span { font-size: .72rem; }
+  .deco { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue i::after { animation: none; }
+  .roll > span, .act-card, .act-card::before, .act-more i { transition: none; }
+}

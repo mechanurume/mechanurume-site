@@ -28,12 +28,22 @@
   <div id="site-header"></div>
 
   <header class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <p class="hero-bg-word" aria-hidden="true">MECHA<br>NURUME</p>
     <svg class="hero-lines" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <circle pathLength="1" cx="760" cy="290" r="190"/>
       <circle pathLength="1" cx="760" cy="290" r="250"/>
       <path pathLength="1" d="M0 520 C220 440 380 600 600 500 S860 440 960 480"/>
+      <path pathLength="1" d="M60 90 H300"/>
+      <path pathLength="1" d="M60 90 V250"/>
+      <path pathLength="1" d="M880 60 L940 120 L880 180 Z"/>
+    </svg>
+    <svg class="hero-ring" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="ring-path" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0"/></defs>
+      <text><textPath href="#ring-path">LIVE STREAM ✦ GAME DEV ✦ NOTE ✦ SINCE 2026 ✦ </textPath></text>
     </svg>
     <div class="hero-text">
+      <p class="eyebrow"><span>STREAMER</span><span>GAME DEV</span><span>WRITER</span></p>
       <h1 id="title">滅茶ぬるめ</h1>
       <p class="sub-catch">テンションおかしい 滑舌悪い人</p>
       <ul class="chips"><li>初配信 2026.11.21</li></ul>
@@ -44,8 +54,18 @@
     </div>
     <div class="hero-visual">
       <div class="portrait"><img src="images/character.png" alt="滅茶ぬるめのキャラクター"></div>
+      <span class="float-tag t1" aria-hidden="true">● ON AIR</span>
+      <span class="float-tag t2" aria-hidden="true">Apex / Horror</span>
     </div>
+    <a class="scroll-cue" href="#news" aria-label="下へスクロール"><span>SCROLL</span><i></i></a>
   </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>LIVE STREAMING</span><b>✦</b><span>GAME DEVELOPMENT</span><b>✦</b><span>NOTE</span><b>✦</b><span>テンションおかしい</span><b>✦</b>
+      <span>LIVE STREAMING</span><b>✦</b><span>GAME DEVELOPMENT</span><b>✦</b><span>NOTE</span><b>✦</b><span>テンションおかしい</span><b>✦</b>
+    </div>
+  </div>
 
   <ul class="stats">
     <li><b data-count="8">8</b><span>配信した本数</span></li>
@@ -55,7 +75,8 @@
 
   <main>
     <section class="reveal" id="news">
-      <h2>更新情報</h2>
+      <svg class="deco d1" data-speed="-120" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke-dasharray="4 6"/><circle cx="50" cy="50" r="22"/></svg>
+      <h2 data-en="01 — NEWS">更新情報</h2>
       <ul class="news-list">
         <li><time datetime="2026-12-02">2026.12.06</time><span>登録者8人。</span></li>
         <li><time datetime="2026-12-02">2026.12.02</time><span>登録者6人。</span></li>
@@ -69,14 +90,52 @@
     </section>
 
     <section class="reveal" id="about">
-      <h2>僕について</h2>
+      <svg class="deco d2" data-speed="90" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L92 84 H8 Z"/></svg>
+      <h2 data-en="02 — ABOUT">僕について</h2>
       <p>はじめまして、滅茶ぬるめです！ YouTubeでの配信、noteでの執筆、そしてゲーム開発など、「つくること・発信すること」を中心にマイペースに活動しています。</p>
       <p>実は配信はまだ始めたばかりで、ようやく5本目を終えたばかりの駆け出しです！手探りな部分も多いですが、試行錯誤しながら楽しく続けています。このサイトでは、これまでの活動まとめや制作物、日々のちょっとしたことなどを発信していく予定です。成長していく過程も一緒に楽しんでいただけたら嬉しいです。</p>
     </section>
   </main>
 
+  <section class="acts" id="acts" aria-labelledby="acts-title">
+    <div class="acts-head">
+      <h2 id="acts-title" data-en="03 — ACTIVITIES">活動</h2>
+      <p class="acts-note">横にスクロールして見てね →</p>
+    </div>
+    <div class="acts-track">
+      <a class="act-card" href="#youtube">
+        <span class="act-no">01</span>
+        <svg class="act-icon" viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="60" r="44"/><path pathLength="1" d="M50 40 L84 60 L50 80 Z"/></svg>
+        <h3>YouTube</h3>
+        <p>不定期のライブ配信。Apex中心、ホラーにも挑戦予定。</p>
+        <span class="act-more">見る <i>→</i></span>
+      </a>
+      <a class="act-card" href="game.html">
+        <span class="act-no">02</span>
+        <svg class="act-icon" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M20 30 H100"/><path pathLength="1" d="M36 30 L46 70 L56 30"/><path pathLength="1" d="M64 30 L72 58 L80 30"/><path pathLength="1" d="M60 100 m-8 0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0"/></svg>
+        <h3>Game</h3>
+        <p>ミニゲーム「つらら避け」公開中。次回作も制作中。</p>
+        <span class="act-more">遊ぶ <i>→</i></span>
+      </a>
+      <a class="act-card" href="#note">
+        <span class="act-no">03</span>
+        <svg class="act-icon" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M30 18 H76 L92 34 V102 H30 Z"/><path pathLength="1" d="M42 50 H80 M42 66 H80 M42 82 H66"/></svg>
+        <h3>note</h3>
+        <p>慣れない文章を、がんばって書いています。</p>
+        <span class="act-more">読む <i>→</i></span>
+      </a>
+      <a class="act-card" href="work.html">
+        <span class="act-no">04</span>
+        <svg class="act-icon" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 14 L100 37 V83 L60 106 L20 83 V37 Z"/><path pathLength="1" d="M60 14 V60 L100 83 M60 60 L20 83"/></svg>
+        <h3>Next</h3>
+        <p>BGM・イラスト・BOOTH販売…これからやりたいこと。</p>
+        <span class="act-more">お仕事・販売 <i>→</i></span>
+      </a>
+    </div>
+  </section>
+
   <section id="todo">
-    <h2>やりたいこと</h2>
+    <h2 data-en="04 — TODO">やりたいこと</h2>
     <div class="tabs" role="group" aria-label="絞り込み">
       <button type="button" data-f="all" aria-pressed="true">すべて</button>
       <button type="button" data-f="now" aria-pressed="false">活動中</button>
@@ -95,7 +154,7 @@
 
   <main>
     <section class="works reveal" id="youtube">
-      <h2>YouTube</h2>
+      <h2 data-en="05 — YOUTUBE">YouTube</h2>
       <p>不定期のライブ配信を中心に活動しています。動画投稿を続けながら、いずれは「定期的なライブ配信」を行うことが目標です。滑舌悪いから良くなりたい(._.)</p>
       <p>現在はApex Legendsを中心に、今後はホラーゲームなどにも挑戦していく予定です。まずはショート動画を投稿しています。</p>
       <!-- data-video-id に動画のIDを入れると、ここに動画が表示されます -->
@@ -104,19 +163,20 @@
     </section>
 
     <section class="works reveal" id="game">
-      <h2>ゲーム</h2>
+      <svg class="deco d1" data-speed="-80" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 V90 M10 50 H90"/><rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)"/></svg>
+      <h2 data-en="06 — GAME">ゲーム</h2>
       <div class="coming"><p>「つらら避け」を公開中です。ゲームのページから遊べます。</p></div>
       <a class="btn btn-sub" href="game.html">ゲームのページへ</a>
     </section>
 
     <section class="works reveal" id="note">
-      <h2>note</h2>
+      <h2 data-en="07 — NOTE">note</h2>
       <p>文章まともに書いたこと無いので、文が変かもしれないです。頑張って書きます。</p>
       <a class="btn btn-sub" href="https://note.com/mechanurume" target="_blank" rel="noopener">noteを開く</a>
     </section>
 
     <section class="follow reveal" id="follow">
-      <h2>気に入ったら、ぜひフォローしてください</h2>
+      <h2 data-en="FOLLOW ME">気に入ったら、ぜひフォローしてください</h2>
       <ul class="links">
         <li><a class="btn btn-main" href="https://youtube.com/@mecha_nurume" target="_blank" rel="noopener">ユーチューブを開く</a></li>
         <li><a class="btn btn-sub" href="https://x.com/mecha_nurume" target="_blank" rel="noopener">x(旧Twitter)を開く（お知らせ）</a></li>

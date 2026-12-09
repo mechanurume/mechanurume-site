@@ -144,7 +144,7 @@
     flash.style.background = '#fff';
     const ring = add(svg, 'circle', 'r', 0);
     ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
-    ring.setAttribute('style', 'fill:none;stroke:#D9576B;stroke-width:6');
+    Object.assign(ring.style, { fill: 'none', stroke: '#D9576B', strokeWidth: '6' });   // style属性を直接書かない（CSP対策）
     const o = { t: 0 };
     let guard2;
     const end = () => { clearTimeout(guard2); svg.remove(); flash.remove(); breaking = false; };
