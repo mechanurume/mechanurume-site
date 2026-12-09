@@ -100,6 +100,10 @@
     stagger('li', '.news-list');
     stagger('details', '.todo-grid');
     stagger('li', '.links');
+    // 08〜12：アイコンの線を描いてから、カードが出る
+    document.querySelectorAll('.plan-card').forEach(card => gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 85%', once: true } })
+      .from(card, { y: 50, autoAlpha: 0, duration: 1.1, ease: 'expo.out' })
+      .from(card.querySelectorAll('.plan-icon *'), { strokeDashoffset: 1, duration: 1.4, stagger: .12, ease: 'power3.inOut' }, .2));
     gsap.from('.stats', { y: 60, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.stats', start: 'top 92%', once: true } });
 
     // 流れる帯：ずっと流れつつ、スクロールの速さで加速・逆走する
