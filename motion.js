@@ -150,14 +150,84 @@
   // 活動カード：PCは縦スクロールに合わせて横へ流す。スマホは指で横スワイプ＋時間差で出す
   const acts = document.querySelector('.acts');
   if (acts) {
+    // マウスで動かせるスクロールバー（横に流れていないときは横スクロール、流れているときはページを動かす）
+    const bar = acts.querySelector('.acts-bar'), thumb = bar && bar.querySelector('.acts-thumb');
+    const trackEl = acts.querySelector('.acts-track');
+    let pinST = null;
+    const ratio = () => {
+      if (pinST) return pinST.progress;
+      const max = trackEl.scrollWidth - trackEl.clientWidth;
+      return max > 0 ? trackEl.scrollLeft / max : 0;
+    };
+    const drawBar = () => {
+      if (!bar) return;
+      const max = trackEl.scrollWidth - trackEl.clientWidth;
+      bar.hidden = !pinST && max <= 1;
+      const size = pinST ? .25 : trackEl.clientWidth / trackEl.scrollWidth;
+      const w = Math.max(bar.clientWidth * size, 48), r = ratio();
+      thumb.style.width = w + 'px';
+      thumb.style.transform = 'translateX(' + (bar.clientWidth - w) * r + 'px)';
+      bar.setAttribute('aria-valuenow', Math.round(r * 100));
+    };
+    const goTo = r => {
+      r = Math.min(1, Math.max(0, r));
+      if (pinST) {
+        const y = pinST.start + (pinST.end - pinST.start) * r;
+        window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y);
+      } else trackEl.scrollLeft = r * (trackEl.scrollWidth - trackEl.clientWidth);
+      drawBar();
+    };
+    if (bar) {
+      let grabX = 0;
+      const pos = e => {
+        const b = bar.getBoundingClientRect(), w = thumb.offsetWidth;
+        return (e.clientX - b.left - grabX) / Math.max(1, b.width - w);
+      };
+      bar.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation();
+        const t = thumb.getBoundingClientRect();
+        grabX = e.target === thumb ? e.clientX - t.left : thumb.offsetWidth / 2;
+        bar.setPointerCapture(e.pointerId); bar.classList.add('dragging'); goTo(pos(e));
+      });
+      bar.addEventListener('pointermove', e => { if (bar.classList.contains('dragging')) goTo(pos(e)); });
+      const stop = () => bar.classList.remove('dragging');
+      bar.addEventListener('pointerup', stop); bar.addEventListener('pointercancel', stop);
+      bar.addEventListener('click', e => e.stopPropagation());
+      bar.addEventListener('keydown', e => {
+        const step = { ArrowRight: .1, ArrowLeft: -.1, Home: -1, End: 1 }[e.key];
+        if (step) { e.preventDefault(); goTo(ratio() + step); }
+      });
+      trackEl.addEventListener('scroll', drawBar, { passive: true });
+      addEventListener('resize', drawBar);
+      ScrollTrigger.addEventListener('refresh', drawBar);
+      drawBar();
+    }
+    // マウスでカードの列をつかんで横に動かす（横に流れていないとき）
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let sx = 0, sl = 0, moved = false, down = false;
+      trackEl.classList.add('grab');
+      trackEl.addEventListener('pointerdown', e => {
+        if (pinST || e.button) return;
+        down = true; moved = false; sx = e.clientX; sl = trackEl.scrollLeft;
+      });
+      addEventListener('pointermove', e => {
+        if (!down) return;
+        if (Math.abs(e.clientX - sx) > 5) { moved = true; trackEl.classList.add('grabbing'); }
+        if (moved) trackEl.scrollLeft = sl - (e.clientX - sx);
+      });
+      addEventListener('pointerup', () => { down = false; trackEl.classList.remove('grabbing'); });
+      trackEl.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+      trackEl.addEventListener('dragstart', e => e.preventDefault());
+    }
     const track = acts.querySelector('.acts-track'), cards = acts.querySelectorAll('.act-card');
     mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
       acts.classList.add('is-pinned');
       const dist = () => Math.max(0, track.scrollWidth - innerWidth + 48);
-      gsap.to(track, { x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: acts, start: 'top top+=60', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+      const tw = gsap.to(track, { x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: acts, start: 'top top+=60', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: drawBar } });
+      pinST = tw.scrollTrigger; trackEl.classList.remove('grab'); drawBar();
       gsap.from(cards, { y: 80, autoAlpha: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: acts, start: 'top 75%', once: true } });
-      return () => acts.classList.remove('is-pinned');
+      return () => { acts.classList.remove('is-pinned'); pinST = null; trackEl.classList.add('grab'); drawBar(); };
     });
     mm.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
       gsap.from(cards, { x: 60, autoAlpha: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: acts, start: 'top 80%', once: true } });

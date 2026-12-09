@@ -77,7 +77,7 @@ const title = document.getElementById('title');
 if (title) {
   const note = document.createElement('p');
   note.className = 'nama-note'; note.hidden = true;
-  note.textContent = '「なまら」は北海道の方言で「とても」。「滅茶」と同じ意味です。';
+  note.textContent = 'ここを見たな？';
   title.after(note);
   let nama = false;
   title.addEventListener('click', () => {

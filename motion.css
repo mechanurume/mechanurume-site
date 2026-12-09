@@ -162,3 +162,16 @@ html.dark .cursor { mix-blend-mode: screen; }
 .plan-body p + p { margin-top: .5rem; }
 @media (max-width: 640px) { .plan-card { grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 1.1rem; } }
 @media (prefers-reduced-motion: reduce) { .plan-card { transition: none; } .plan-card:hover { translate: none; } }
+
+/* ---- 活動カード：マウスで動かせるスクロールバー ---- */
+.acts-bar { position: relative; max-width: 46rem; height: 6px; margin: .4rem auto 0; margin-inline: max(1.5rem, calc((100vw - 46rem) / 2 + 1.5rem));
+  border-radius: 99px; background: var(--line); cursor: pointer; touch-action: none; }
+.acts-bar::before { content: ""; position: absolute; inset: -10px 0; }   /* つかみやすいように当たり判定を広げる */
+.acts-bar:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+.acts-thumb { position: absolute; top: 0; left: 0; height: 100%; min-width: 3rem; border-radius: inherit; background: var(--purple-deep);
+  cursor: grab; transition: height .3s var(--ease-out), top .3s var(--ease-out); }
+.acts-bar:hover .acts-thumb, .acts-bar.dragging .acts-thumb { height: 10px; top: -2px; }
+.acts-bar.dragging .acts-thumb { cursor: grabbing; }
+.acts-track.grab { cursor: grab; }
+.acts-track.grabbing { cursor: grabbing; user-select: none; }
+.acts-track.grabbing a { pointer-events: none; }
